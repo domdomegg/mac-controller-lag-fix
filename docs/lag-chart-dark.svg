@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="760" height="380" fill="#0d1117" rx="8"/>
+<text x="24" y="34" font-size="20" font-weight="600" fill="#efefef">Input lag between two controllers pressed together</text>
+<text x="24" y="58" font-size="14" fill="#9c9c9c">Median per test cycle (lower is better). Default macOS settings vs with the fix applied.</text>
+<rect x="486" y="72" width="12" height="12" rx="3" fill="#e76624"/><text x="504" y="82" font-size="13" fill="#efefef">Default</text>
+<rect x="596" y="72" width="12" height="12" rx="3" fill="#338ced"/><text x="614" y="82" font-size="13" fill="#efefef">With fix</text>
+<line x1="64" x2="736" y1="324.0" y2="324.0" stroke="#30363d" stroke-width="1"/>
+<text x="54" y="328.0" font-size="12" text-anchor="end" fill="#9c9c9c">0 ms</text>
+<line x1="64" x2="736" y1="285.3" y2="285.3" stroke="#30363d" stroke-width="1"/>
+<text x="54" y="289.3" font-size="12" text-anchor="end" fill="#9c9c9c">100 ms</text>
+<line x1="64" x2="736" y1="246.7" y2="246.7" stroke="#30363d" stroke-width="1"/>
+<text x="54" y="250.7" font-size="12" text-anchor="end" fill="#9c9c9c">200 ms</text>
+<line x1="64" x2="736" y1="208.0" y2="208.0" stroke="#30363d" stroke-width="1"/>
+<text x="54" y="212.0" font-size="12" text-anchor="end" fill="#9c9c9c">300 ms</text>
+<line x1="64" x2="736" y1="169.3" y2="169.3" stroke="#30363d" stroke-width="1"/>
+<text x="54" y="173.3" font-size="12" text-anchor="end" fill="#9c9c9c">400 ms</text>
+<line x1="64" x2="736" y1="130.7" y2="130.7" stroke="#30363d" stroke-width="1"/>
+<text x="54" y="134.7" font-size="12" text-anchor="end" fill="#9c9c9c">500 ms</text>
+<line x1="64" x2="736" y1="92.0" y2="92.0" stroke="#30363d" stroke-width="1"/>
+<text x="54" y="96.0" font-size="12" text-anchor="end" fill="#9c9c9c">600 ms</text>
+<path d="M119.0,324.0 V136.6 Q119.0,132.6 123.0,132.6 H171.0 Q175.0,132.6 175.0,136.6 V324.0 Z" fill="#e76624"/>
+<text x="147.0" y="124.6" font-size="14" font-weight="600" text-anchor="middle" fill="#efefef">495 ms</text>
+<path d="M177.0,324.0 V322.2 Q177.0,318.2 181.0,318.2 H229.0 Q233.0,318.2 233.0,322.2 V324.0 Z" fill="#338ced"/>
+<text x="205.0" y="310.2" font-size="14" font-weight="600" text-anchor="middle" fill="#efefef">15 ms</text>
+<text x="176.0" y="348.0" font-size="13" text-anchor="middle" fill="#9c9c9c">Cycle 1</text>
+<path d="M343.0,324.0 V171.4 Q343.0,167.4 347.0,167.4 H395.0 Q399.0,167.4 399.0,171.4 V324.0 Z" fill="#e76624"/>
+<text x="371.0" y="159.4" font-size="14" font-weight="600" text-anchor="middle" fill="#efefef">405 ms</text>
+<path d="M401.0,324.0 V322.2 Q401.0,318.2 405.0,318.2 H453.0 Q457.0,318.2 457.0,322.2 V324.0 Z" fill="#338ced"/>
+<text x="429.0" y="310.2" font-size="14" font-weight="600" text-anchor="middle" fill="#efefef">15 ms</text>
+<text x="400.0" y="348.0" font-size="13" text-anchor="middle" fill="#9c9c9c">Cycle 2</text>
+<path d="M567.0,324.0 V188.4 Q567.0,184.4 571.0,184.4 H619.0 Q623.0,184.4 623.0,188.4 V324.0 Z" fill="#e76624"/>
+<text x="595.0" y="176.4" font-size="14" font-weight="600" text-anchor="middle" fill="#efefef">361 ms</text>
+<path d="M625.0,324.0 V322.2 Q625.0,318.2 629.0,318.2 H677.0 Q681.0,318.2 681.0,322.2 V324.0 Z" fill="#338ced"/>
+<text x="653.0" y="310.2" font-size="14" font-weight="600" text-anchor="middle" fill="#efefef">15 ms</text>
+<text x="624.0" y="348.0" font-size="13" text-anchor="middle" fill="#9c9c9c">Cycle 3</text>
+<line x1="64" x2="736" y1="324" y2="324" stroke="#9c9c9c" stroke-width="1"/>
+</svg>
