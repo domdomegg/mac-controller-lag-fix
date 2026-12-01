@@ -1,4 +1,4 @@
-# padfix
+# mac-controller-lag-fix
 
 Fixes ~0.4 s input lag on some Bluetooth game controllers on macOS, and explains why it happens.
 
@@ -19,7 +19,7 @@ there when packets reach the Mac's radio, and `bluetoothd`'s own log reports "HI
 connection, but nothing acts on it.
 
 Asking `bluetoothd` for **low connection latency** on the controller makes it renegotiate with up to a 7.5 ms window, and
-the queue drains. That's all padfix does.
+the queue drains. That's all this fix does: the `padfix` helper below makes that request for every connected controller.
 
 - [docs/bluetoothd.md](docs/bluetoothd.md): what `bluetoothd` does to game controllers (from disassembly), and what would fix it in macOS.
 - [docs/evidence.md](docs/evidence.md): the captures, logs and A/B measurements.
