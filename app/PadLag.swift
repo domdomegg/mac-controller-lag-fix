@@ -14,8 +14,12 @@ struct Pair: Identifiable { let id = UUID(); let lagMs: Double; let laterPad: In
 final class Timing: ObservableObject {
     @Published var pads: [Int: Pad] = [:]
     @Published var pairs: [Pair] = []
+    @Published var since = Date()          // readings before this (the last apply / restore) are ignored
+    @Published var phase = "Current settings"
+    func reset(_ label: String) { since = Date(); phase = label; pending = nil }
+    var current: [Pair] { pairs.filter { $0.at >= since } }
     private var manager: IOHIDManager!
-    private var pending: (t: Double, pad: Int)?
+    var pending: (t: Double, pad: Int)?
     private let tb: mach_timebase_info_data_t = { var t = mach_timebase_info_data_t(); mach_timebase_info(&t); return t }()
 
     init() {
@@ -129,11 +133,11 @@ final class Validation: ObservableObject {
                 self.prompt = "Waiting for controllers to reconnect…"
                 try? await Task.sleep(for: .seconds(14))
                 self.say("Default. Press A on both controllers together, every two seconds.")
-                let s1 = Date(); try? await Task.sleep(for: .seconds(block))
+                timing.reset("Validation: default"); let s1 = timing.since; try? await Task.sleep(for: .seconds(block))
                 let d = timing.median(since: s1)
                 fix.apply(); try? await Task.sleep(for: .seconds(3))
                 self.say("With fix. Keep pressing A on both together.")
-                let s2 = Date(); try? await Task.sleep(for: .seconds(block))
+                timing.reset("Validation: with fix"); let s2 = timing.since; try? await Task.sleep(for: .seconds(block))
                 results.append((c, d, timing.median(since: s2)))
             }
             self.say("Done.")
@@ -177,14 +181,15 @@ struct ContentView: View {
 
             GroupBox("Lag between the two pads") {
                 HStack(alignment: .firstTextBaseline, spacing: 24) {
-                    let m = timing.median()
+                    let cur = timing.current
+                    let m = timing.median(since: timing.since)
                     VStack(alignment: .leading) {
                         Text(m.map { String(format: "%.0f ms", $0) } ?? "–").font(.system(size: 54, weight: .bold, design: .rounded)).foregroundStyle(color(m))
-                        Text("median of the last 10 presses").font(.caption).foregroundStyle(.secondary)
+                        Text(cur.isEmpty ? "waiting for presses" : "median of \(cur.count) press\(cur.count == 1 ? "" : "es")").font(.caption).foregroundStyle(.secondary)
                     }
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Recent").font(.caption).foregroundStyle(.secondary)
-                        Text(timing.pairs.suffix(10).map { String(format: "%.0f", $0.lagMs) }.joined(separator: "  ")).font(.body.monospaced())
+                        Text(timing.phase).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                        Text(cur.isEmpty ? "Press A on both controllers together" : cur.suffix(10).map { String(format: "%.0f", $0.lagMs) }.joined(separator: "  ")).font(.body.monospaced())
                         Text(m == nil ? "" : (m! < 60 ? "Normal: within a few Bluetooth intervals." : "Lagging: one pad's input is arriving late.")).font(.callout).foregroundStyle(color(m))
                     }
                     Spacer()
@@ -194,11 +199,20 @@ struct ContentView: View {
             GroupBox("Fix") {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        Button(fix.applied > 0 ? "Fix applied" : "Apply fix") { fix.apply() }.buttonStyle(.borderedProminent).disabled(validation.running)
+                        Button(fix.applied > 0 ? "Fix applied" : "Apply fix") {
+                            fix.apply()
+                            // readings start once the new parameters have had a moment to land
+                            timing.reset("With fix (settling…)")
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { timing.reset("With fix") }
+                        }.buttonStyle(.borderedProminent).disabled(validation.running)
                         Button(restoring ? "Restoring…" : "Restore default") {
-                            restoring = true; fix.release(); Fix.restoreDefault { _ in restoring = false }
+                            restoring = true; fix.release(); timing.reset("Restoring default…")
+                            Fix.restoreDefault { ok in
+                                // controllers drop and reconnect; start counting once they're back
+                                DispatchQueue.main.asyncAfter(deadline: .now() + (ok ? 12 : 0)) { restoring = false; timing.reset(ok ? "Default settings" : "Current settings") }
+                            }
                         }.disabled(restoring || validation.running)
-                        Button("Clear readings") { timing.pairs = [] }
+                        Button("Clear readings") { timing.pairs = []; timing.reset(timing.phase) }
                         Spacer()
                         Text(fix.status).foregroundStyle(.secondary)
                     }
