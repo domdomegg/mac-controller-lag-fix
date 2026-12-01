@@ -67,7 +67,7 @@ counterpart of the public `-[CBPeripheralManager setDesiredConnectionLatency:for
 peripheral it's connected to. Called with latency `0` (low) on the pad, bluetoothd renegotiates:
 
 ```
-setConnectionLatency low to device "76855E10-…"
+setConnectionLatency low to device "<controller UUID>"
 new connection parameters interval 10ms-30ms, timeout=2000ms, CE 2-12 latency=0
 Le topology - {… interval: 30 ms, latency: 0, lsto: 200, minCE: 2, maxCE: 12}
 ```
